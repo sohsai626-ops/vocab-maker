@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の5分 指で分かる英熟語</title>
+<meta name="claude:search" content="英熟語5つに指で出会う学習ページ。絵の中の人や物を指で動かし、意味を予想してから答えを見る。最後に文の空らんで確かめ、紙の単語帳の番号を案内する。">
+<style>
+:root{--bg:#fff6df;--ink:#23262e;--mut:#5f6470;--a:#d8432b;--b:#1f5fa8;--line:#e7d9b4;--card:#fff;--ok:#1d7a46}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;min-height:100%;margin:auto;padding:14px 16px 28px;display:flex;flex-direction:column}
+#top{display:flex;align-items:center;gap:12px;min-height:40px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dots{display:flex;gap:6px;flex:1}#dots i{flex:1;height:10px;border-radius:5px;background:var(--line)}#dots i.on{background:var(--a)}
+#name{font-size:14px;color:var(--mut)}
+#app{flex:1;display:flex;flex-direction:column;gap:14px;padding-top:10px}
+h1{font-size:34px;line-height:1.25;margin:0}p{margin:0}
+.en{font-size:34px;font-weight:800;line-height:1.2;text-align:center;letter-spacing:.01em}.en span{display:inline-block;transition:color .3s,transform .3s}.en .lit{color:var(--a)}.en span+span{margin-left:.12em}
+.lit2{display:flex;justify-content:center;gap:18px;font-size:17px;color:var(--mut);min-height:29px;text-align:center}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.grab{cursor:grab}.grab:focus{outline:none}.grab:focus-visible .hit{stroke:var(--b);stroke-width:3}
+.say{font-size:19px;line-height:1.5;text-wrap:balance;text-align:center;font-weight:700}
+.sen{font-size:22px;line-height:1.45;text-wrap:balance;font-weight:600;text-align:center}.sen b{color:var(--a)}
+.sen ruby{ruby-align:center;background:#ffdcd3;border-radius:8px;padding:0 6px}.sen rt{font-size:13px;color:var(--a);font-weight:800}
+.jp{font-size:20px;line-height:1.5;text-wrap:balance;text-align:center}.jp b{border-bottom:3px solid var(--a);padding:0 4px}
+button{font:inherit;cursor:pointer}
+.op{display:grid;gap:10px}.op button{min-height:58px;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-size:20px;font-weight:700;line-height:1.35}
+.op button:disabled{opacity:.45}.op button.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.op button.no{border-style:dashed;opacity:.6}
+.go{min-height:62px;border:0;border-radius:16px;background:var(--a);color:#fff;font-size:22px;font-weight:800;width:100%;padding:8px}
+.go:focus-visible,.op button:focus-visible,.sub:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.sub{background:none;border:0;color:var(--b);font-size:17px;font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.tip{background:#fff;border-left:0;border:2px solid var(--b);border-radius:14px;padding:12px 14px;font-size:19px;font-weight:600}
+.big{font-size:30px;font-weight:800;text-align:center;color:var(--ok);line-height:1.35}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:10px 0;border-bottom:2px solid var(--line)}
+.list .n{grid-row:span 2;font-size:15px;color:var(--mut);padding-top:5px}.list .w{font-size:21px;font-weight:800;line-height:1.3}.list .m{font-size:17px;line-height:1.4}
+.push{margin-top:auto}.small{font-size:15px;color:var(--mut)}
+#ch{position:fixed;inset:0;z-index:9;overflow:hidden;background:#ffd23f;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;cursor:pointer}
+#ch .ray{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffe27a 0 12deg,#ffd23f 12deg 24deg);animation:spin 14s linear infinite}
+#ch canvas{position:absolute;inset:0;width:100%;height:100%}
+#ch b{position:relative;font-size:min(17.5vw,96px);line-height:1.1;font-weight:900;color:var(--a);white-space:nowrap;-webkit-text-stroke:10px #fff;paint-order:stroke fill;animation:bang .55s cubic-bezier(.2,1.8,.4,1) both}
+.push{position:sticky;bottom:0;background:var(--bg);padding:4px 0 10px}main{padding-bottom:0}
+@media(max-height:760px){main{padding-top:8px}#top{min-height:26px}#app{gap:9px;padding-top:4px}.en{font-size:29px}.lit2{font-size:15px;min-height:24px}.stage{width:min(100%,58vh);margin:0 auto}
+.say{font-size:17px;line-height:1.4}.sen{font-size:19px;line-height:1.4}.jp{font-size:17px;line-height:1.4}.big{font-size:26px;line-height:1.2}.tip{font-size:16px;line-height:1.45;padding:8px 12px}.op{gap:8px}.op button{min-height:48px;padding:6px 12px;font-size:18px}.go{min-height:52px;font-size:20px}.sub{min-height:40px;font-size:16px}h1{font-size:28px}.sen rt{font-size:11px}
+.list li{padding:5px 0;gap:0 8px}.list .w{font-size:18px}.list .m{font-size:15px;line-height:1.3}.list .n{font-size:13px;padding-top:3px}}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes bang{0%{transform:scale(.1) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes nudge{0%,100%{opacity:.95}50%{opacity:.35}}.hint{animation:nudge 1.3s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<div id="top"><div id="dots" aria-hidden="true"></div><div id="name">今日の5分</div></div>
+<div id="app" aria-live="polite"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),INK='#23262e',RED='#d8432b',BLUE='#1f5fa8',GRAY='#b9bcc4';
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+// 人の絵。look=-1..1（目の向き）, ly=上下, mouth: 0ふつう 1笑顔 2おどろき
+const man=(x,y,s,c,{look=0,ly=0,mouth=0}={})=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 28V36M7 28V36" stroke="#3b4256" stroke-width="8"/><path d="M-14 40a5 5 0 0 1 5-6h6v6zM14 40a5 5 0 0 0-5-6h-6v6z" fill="${INK}"/><path d="M-17 31V16a17 17 0 0 1 34 0V31z" fill="${c}"/><circle cy="-13" r="15" fill="#ffdcb8"/><path d="M-15-14a15 15 0 0 1 30 0q-8-7-15-7t-15 7z" fill="${INK}"/><circle cx="${-5+look*4}" cy="${-11+ly*3}" r="2" fill="${INK}"/><circle cx="${5+look*4}" cy="${-11+ly*3}" r="2" fill="${INK}"/>${mouth==2?`<circle cx="${look*3}" cy="-3" r="3.2" fill="${INK}"/>`:mouth==1?`<path d="M-5-6q5 6 10 0" fill="none" stroke="${INK}" stroke-width="2"/>`:`<path d="M-4-4h8" stroke="${INK}" stroke-width="2"/>`}</g>`;
+const tx=(x,y,s,size=15,c=INK,w=700)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${c}" text-anchor="middle">${s}</text>`;
+// 名前の札。hero=true は文の主役（赤）。どの熟語でも、赤＝主役にそろえる
+const tag=(x,y,s,hero)=>{const w=s.length*14+16;return`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${hero?RED:'#fff'}" stroke="${hero?RED:'#8a8f9c'}" stroke-width="1.5"/>`+tx(x,y+5,s,14,hero?'#fff':INK)};
+const sen=d=>'<p class="sen">'+d.s.replace(/^(.*?) <b>/,'<ruby>$1<rt>主役</rt></ruby> <b>')+'</p>';
+const pop=(x,y,s,c)=>`<g><circle cx="${x}" cy="${y}" r="15" fill="${c}"/>${tx(x,y+7,s,20,'#fff',800)}</g>`;
+const at=(P,t)=>{let L=[],T=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);T+=d}let r=t*T;for(let i=0;i<L.length;i++){if(r<=L[i]||i==L.length-1){const k=L[i]?r/L[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}r-=L[i]}};
+const W=[
+ {no:1338,w:['stand','out'],l:['立つ','外へ'],path:[[180,72],[180,158]],say:'赤い人を、列の外へ動かそう',
+  draw(t,x,y,done,told){const o=[60,120,240,300].map(px=>man(px,72,1,GRAY,{look:done?Math.sign(180-px):0,ly:done?1:0})).join('');return`<rect x="24" y="26" width="312" height="94" rx="14" fill="#f3f4f6"/>${told?`<circle cx="180" cy="156" r="58" fill="#ffe9a8"/>`:''}${o}${man(x,y,1+.25*t,mix(GRAY,RED,.35+.65*t),{mouth:told?1:0})}`},
+  s:'Her red coat <b>stands out</b> in this photo.',a:'目立つ',ops:['目立つ','はみ出している','見えにくい'],
+  no1:{'はみ出している':'列から出たあと、まわりの人の目はどこを向いていた？','見えにくい':'列の中にいたときと、外へ出たあと。見つけやすいのはどっち？'},
+  m:'目立つ',why:'外へ立つ → 1つだけ見える → 目立つ',sj:'彼女の赤いコートは、この写真の中で目立つ。',q:'背が高い彼は、どこにいても（　　）。',r:'黄色い文字は、黒い紙の上でよく（　　）。'},
+ {no:1295,w:['look','up to'],l:['見る','上の人へ'],path:[[108,150],[232,78]],say:'「わたし」の目線を、コーチまで動かそう',
+  draw(t,x,y,done,told){return`<rect x="24" y="200" width="312" height="8" rx="4" fill="#d9d2bd"/><path d="M170 208V150h50v-32h116v90z" fill="#cfd8e6"/>${told?`<circle cx="272" cy="72" r="56" fill="#ffe9a8"/>`:''}${man(272,78,1.05,BLUE,{look:.5,mouth:told?1:0})}${man(86,166,.85,RED,{look:.4+.6*t,ly:.3-1.6*t,mouth:told?1:0})}<path d="M100 152L${x} ${y}" stroke="${RED}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(${x} ${y})"><path d="M-15 0Q0-14 15 0Q0 14-15 0z" fill="#fff" stroke="${RED}" stroke-width="3"/><circle r="5" fill="${RED}"/></g>${tag(38,182,'わたし',1)}${tag(272,34,'コーチ')}${told?`<path d="M30 66h112a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H98l-10 18l-6-18H30a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12z" fill="#fff" stroke="${RED}" stroke-width="2.5"/>`+tx(86,93,'すごい人だなあ',16,RED,800):''}`},
+  s:'I <b>look up to</b> my coach.',a:'尊敬する',ops:['尊敬する','見守る','見下す'],
+  no1:{'見守る':'主役は、赤い「わたし」。コーチを、上から見ていた？ 下から見ていた？','見下す':'主役は、赤い「わたし」。目線は、上へ行った？ 下へ行った？'},
+  m:'尊敬する',why:'上にいる人として見る → 尊敬する',sj:'私はコーチを尊敬している。',q:'あきらめないキャプテンを、部員はみんな（　　）。',r:'私は、いつも正直な姉を（　　）。'},
+ {no:1297,w:['hand','down'],l:['手わたす','下へ'],path:[[92,86],[180,126],[268,166]],stop:.5,say:'おばあさんのゆびわを、お母さんへわたそう',mid:'次は、お母さんから、わたしへわたそう',
+  draw(t,x,y,done,told){const f=(px,py,s,c,a,k,h)=>man(px,py,s,c,{mouth:t>=a-.02?1:0,look:0})+tag(px,py-43*s,k,h);return`<path d="M20 122h94v40h90v40h136v18H20z" fill="#eadfc4"/>${f(66,82,1,'#8a5a9e',0,'おばあさん')}${f(156,122,1,RED,.5,'お母さん',1)}${f(246,164,.9,BLUE,1,'わたし')}<g transform="translate(${x} ${y})"><circle r="10" fill="none" stroke="#d79a00" stroke-width="5"/><path d="M-6-13L0-21L6-13L0-8z" fill="#4fb3d9" stroke="${INK}" stroke-width="1.5"/></g>`},
+  s:'My mother <b>handed down</b> this ring to me.',a:'受けつがせる',ops:['受けつがせる','貸す','買ってあげる'],
+  no1:{'貸す':'ゆびわは、そのあと、お母さんのところへもどった？','買ってあげる':'ゆびわは、お店から来た？ いちばん最初に持っていたのは、だれ？'},
+  m:'受けつがせる、伝える',why:'手から、下の世代へ → 受けつがせる',sj:'母はこの指輪を私に受けつがせてくれた。',q:'お年寄りは、昔話を子どもたちに（　　）。',r:'この店は、秘伝の味を子から孫へ（　　）。'},
+ {no:1385,w:['run','into'],l:['走る','中へ・ぶつかる'],path:[[52,140],[150,140]],say:'「わたし」を、へいの角まで走らせよう',
+  draw(t,x,y,done,told){const fx=300-94*t;return`<rect x="20" y="180" width="320" height="8" rx="4" fill="#d9d2bd"/>${man(fx,140,1,BLUE,{look:-1,mouth:done?2:0})}<path d="M228 62h114v120H228z" fill="#b9886a"/><path d="M222 54h126v12H222z" fill="#8a5a3e"/><path d="M228 96h114M228 126h114M228 156h114M266 66v30M304 66v30M247 96v30M285 96v30M323 96v30M266 126v30M304 126v30M247 156v26M285 156v26M323 156v26" stroke="#8a5a3e" stroke-width="2"/>${man(x,y,1,RED,{look:1,mouth:done?2:0})}${tag(x,203,'わたし',1)}${done?pop(150,92,'!',RED)+pop(206,92,'!',BLUE)+tag(212,203,'友だち'):''}`},
+  s:'I <b>ran into</b> an old friend at the station.',a:'偶然出会う',ops:['偶然出会う','待ち合わせる','追いかける'],
+  no1:{'待ち合わせる':'2人の顔を見てみよう。会うつもりだった顔かな？','追いかける':'友だちは、わたしからにげていた？ どっちから来た？'},
+  m:'偶然出会う',why:'走っていて、ばったり → 偶然出会う',sj:'私は駅で、昔からの友だちに偶然出会った。',q:'お祭りに行くと、よく友だちに（　　）。',r:'スーパーで、ばったり担任の先生に（　　）。'},
+ {no:1291,w:['drop','off'],l:['落とす・置く','離れて'],path:[[62,124],[296,124]],stop:.504,say:'バスを、学校の前まで動かそう',mid:'学校の前に着いた。バスを、先へ動かそう',
+  draw(t,x,y,done,told){const p=t>=.5;return`<path d="M132 40h96v50h-96z" fill="#f2d9b0"/><path d="M124 40L180 14l56 26z" fill="#b7653c"/><rect x="170" y="60" width="20" height="30" fill="#8a4a2b"/>${tx(180,54,'学校',13)}<rect x="0" y="146" width="360" height="12" fill="#c9cbd1"/>${p?man(180,176,.8,BLUE,{look:done?1:0,mouth:1}):''}<g transform="translate(${x} ${y})"><rect x="-42" y="-30" width="84" height="46" rx="9" fill="${RED}"/><rect x="-34" y="-23" width="20" height="17" rx="3" fill="#fff"/><rect x="-9" y="-23" width="20" height="17" rx="3" fill="#fff"/><rect x="16" y="-23" width="20" height="17" rx="3" fill="#fff"/>${p?'':`<circle cx="1" cy="-13" r="7" fill="#ffdcb8"/><path d="M-6-14a7 7 0 0 1 14 0z" fill="${INK}"/>`}<circle cx="-22" cy="17" r="9" fill="${INK}"/><circle cx="22" cy="17" r="9" fill="${INK}"/></g>`},
+  s:'The bus <b>dropped off</b> the children at the school.',a:'降ろす',ops:['降ろす','乗せる','待つ'],
+  no1:{'乗せる':'最後に、青い子はバスの中にいた？ 外にいた？','待つ':'バスは、学校の前で止まったまま？ それとも、先へ行った？'},
+  m:'（乗り物から）降ろす',why:'そこに置いて、離れていく → 降ろす',sj:'バスは学校で子どもたちを降ろした。',q:'お父さんは車で校門まで来て、私を（　　）と、仕事へ行く。',r:'タクシーは、駅の前で客を（　　）と、走り去った。'}];
+const KEY='kyou5_v1';let mem={};const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}},save=o=>{mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 並べ替え。前に出したとき(o[k])と、正解の場所が必ず変わるようにする
+const mix2=(a,ans,o,k)=>{let r;do r=sh(a);while(r.indexOf(ans)===o[k]);o[k]=r.indexOf(ans);return r};
+const ph=d=>d.w.join(' ');
+let S,skip=null;
+const say=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.85;s.speak(u)}catch(e){}};
+// 正解のお祝い。画面いっぱいに出て、時間がたつか、さわると先へ進む
+let ac;const chime=big=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();(big?[523,659,784,1047,784,1047,1319]:[659,784,1047,1319]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)})}catch(e){}};
+const cheer=(big,next,ms=1900)=>{
+  const e=document.createElement('div');e.id='ch';e.setAttribute('role','status');e.innerHTML='<div class="ray"></div><canvas></canvas><b></b>';e.children[2].textContent=big;document.body.append(e);chime(ms>2000);try{navigator.vibrate&&navigator.vibrate([40,40,90])}catch(_){}
+  let over=false;const end=()=>{if(over)return;over=true;e.remove();next()};setTimeout(end,ms);setTimeout(()=>e.onclick=end,500);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=e.children[1],w=c.width=innerWidth,h=c.height=innerHeight,g=c.getContext('2d'),C=[RED,BLUE,'#1d9a55','#fff','#e0559a','#ff8a1f'];
+  const P=Array.from({length:ms>2000?220:140},(_,i)=>{const L=i%2;return{x:L?0:w,y:h*.8,vx:(L?1:-1)*(2+Math.random()*w/38),vy:-h/46-Math.random()*h/50,r:Math.random()*6,q:Math.random()*.3-.15,s:8+Math.random()*9,c:C[i%6]}});
+  let last=performance.now();const f=now=>{if(over)return;const k=Math.min(3,(now-last)/16.7);last=now;g.clearRect(0,0,w,h);for(const p of P){p.vy+=h/2100*k;p.vx*=.988**k;p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.q*k;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}requestAnimationFrame(f)};requestAnimationFrame(f)};
+const bar=()=>{$('dots').innerHTML=Array.from({length:S.total},(_,i)=>`<i class="${i<S.done?'on':''}"></i>`).join('')};
+const btn=(t,f,c='go')=>{const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;return b};
+const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const phrase=(d,on)=>`<div class="en">${d.w.map((x,i)=>`<span class="${on?'lit':''}" id="w${i}">${x}</span>`).join(' ')}</div>`;
+
+// 絵。free=true のときは見るだけ
+// told=true は答えを見たあと。気持ちのふき出しなど、答えが分かる絵は told のときだけ出す
+function scene(d,box,free,end,told){
+  let t=free?1:0,done=free,drag=false,base=0;const pause=()=>{if(!d.stop||base||t<d.stop-.01)return false;t=base=d.stop;drag=false;paint();box.dispatchEvent(new Event('mid'));return true};
+  box.innerHTML='<svg viewBox="0 0 360 216" role="img" aria-label="'+ph(d)+' の絵"><g class="pic"></g></svg>';
+  const svg=box.firstChild,pic=svg.firstChild;
+  let ctl;if(!free){ctl=document.createElementNS('http://www.w3.org/2000/svg','g');ctl.setAttribute('class','grab');ctl.setAttribute('tabindex','0');ctl.setAttribute('role','slider');ctl.setAttribute('aria-label',d.say);ctl.setAttribute('aria-valuemin','0');ctl.setAttribute('aria-valuemax','100');ctl.innerHTML='<g class="ar"></g><circle class="hit" r="40" fill="transparent"/>';svg.append(ctl)}
+  const paint=()=>{const[x,y]=at(d.path,t);pic.innerHTML=d.draw(t,x,y,done,told);if(!ctl)return;ctl.setAttribute('aria-valuenow',Math.round(t*100));ctl.querySelector('.hit').setAttribute('cx',x);ctl.querySelector('.hit').setAttribute('cy',y);
+    const[a,b]=at(d.path,Math.min(1,t+(base?.24:.34))),g=Math.atan2(b-y,a-x)*180/Math.PI;ctl.querySelector('.ar').innerHTML=done||drag?'':`<g class="hint" transform="translate(${a} ${b}) rotate(${g})"><path d="M-22-6H2V-15L20 0L2 15V6H-22z" fill="${RED}" stroke="#fff" stroke-width="2.5"/></g>`};
+  const finish=()=>{if(done)return;t=1;done=true;drag=false;paint();ctl.remove();ctl=null;end()};
+  paint();if(free)return;
+  const near=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*360/r.width,py=(e.clientY-r.top)*216/r.height;let bt=t,bd=1e9;for(let k=Math.max(0,t-.3);k<=Math.min(1,t+.22);k+=.01){const[x,y]=at(d.path,k),q=Math.hypot(x-px,y-py);if(q<bd){bd=q;bt=k}}return bt};
+  ctl.onpointerdown=e=>{drag=true;try{ctl.setPointerCapture(e.pointerId)}catch(_){ }e.preventDefault();paint()};
+  ctl.onpointermove=e=>{if(!drag||done)return;t=near(e);if(pause())return;if(t>=.96)finish();else paint()};
+  ctl.onpointerup=ctl.onpointercancel=()=>{if(done)return;drag=false;const back=()=>{if(drag||done)return;t=Math.max(base,t-.06);paint();if(t>base)requestAnimationFrame(back)};back()};
+  ctl.onkeydown=e=>{if(/Arrow(Right|Down)|^ $/.test(e.key)){e.preventDefault();t=Math.min(1,t+.1);if(pause())return;t>=.96?finish():paint()}};
+}
+function meet(i){ // 指で動かす
+  const d=W[i];bar();show(phrase(d)+'<div class="lit2" id="l2"></div><div class="stage" id="st"></div><p class="say" id="say">'+d.say+'</p><div class="push" id="nx"></div>');
+  $('st').addEventListener('mid',()=>$('say').textContent=d.mid);
+  scene(d,$('st'),false,()=>{d.w.forEach((_,k)=>$('w'+k).className='lit');$('l2').innerHTML=d.w.map((x,k)=>`<span>${x}＝${d.l[k]}</span>`).join('');say(ph(d));$('say').textContent='何が起きた？';$('nx').append(btn('意味を予想する',()=>guess(i)))});
+  skip=()=>guess(i);
+}
+function guess(i){
+  const d=W[i],o=S.log[i];show(phrase(d,1)+'<div class="stage" id="st"></div>'+sen(d)+'<div id="tip"></div><div class="op" id="op"></div>');
+  scene(d,$('st'),true);
+  const ops=mix2(d.ops,d.a,o,'gp');$('op').append(...ops.map(x=>{const b=btn(x,()=>{
+    if(x===d.a){o.try++;[...$('op').children].forEach(c=>c.disabled=true);b.className='ok';cheer('大正解！',()=>reveal(i))}
+    else{o.try++;[...$('op').children].forEach(c=>c.disabled=true);b.className='no';[...$('op').children].forEach(c=>c===b||c.remove());$('tip').innerHTML='<div class="tip">'+d.no1[x]+'</div>';const r=btn('もう一度、指で動かしてみる',()=>meet(i));$('op').after(r);r.scrollIntoView({block:'nearest'})}
+  },'');return b}));
+  skip=()=>reveal(i);
+}
+function reveal(i){
+  const d=W[i],o=S.log[i];S.done++;bar();
+  show(phrase(d,1)+'<div class="stage" id="st"></div><p class="big">'+d.m+'</p>'+(o.try>1?'<p class="say">'+d.why+'</p>':'')+sen(d)+(o.try>1?'<p class="jp">'+d.sj+'</p>':'')+'<div class="push" id="nx"></div>');
+  scene(d,$('st'),true,null,true);
+  $('nx').append(btn('英語の文を聞く',()=>say(d.s),'sub'),btn(i+1<W.length?'次の熟語へ':'5つに出会えた！ 確かめる',()=>i+1<W.length?meet(i+1):startCheck('q')));
+  skip=()=>i+1<W.length?meet(i+1):startCheck('q');
+}
+function startCheck(k){S.kind=k;let q=sh(W.map((_,i)=>i));if(k==='q'&&q[0]===4)q.push(q.shift());S.q=q;ask()}
+function ask(){
+  if(!S.q.length)return cheer('やったね！',finishAll,2600);
+  const i=S.q[0],d=W[i],o=S.log[i];bar();
+  show('<p class="say">（　　）に入るのは？</p><p class="jp" style="font-size:21px;padding:8px 0">'+d[S.kind]+'</p><div id="tip"></div><div class="op" id="op"></div><div class="push" id="nx"></div>');
+  $('op').append(...mix2([i,...sh(W.map((_,k)=>k).filter(k=>k!==i)).slice(0,3)],i,o,'cp').map(k=>{const b=btn(ph(W[k]),()=>{
+    [...$('op').children].forEach(c=>c.disabled=true);
+    if(k===i){b.className='ok';S.q.shift();S.done++;bar();cheer('大正解！',()=>{say(ph(d));$('nx').append(btn('次へ',ask))},1500)}
+    else{b.className='no';[...$('op').children].forEach(c=>c===b||c.remove());o.miss++;S.q.push(S.q.shift());$('tip').innerHTML='<div class="stage" id="st"></div><p class="say" style="margin-top:8px">'+ph(W[k])+' は、この動き → '+W[k].m+'</p>';scene(W[k],$('st'),true,null,true);setTimeout(()=>$('nx').append(btn('先へ（あとでもう一度出るよ）',ask)),1200)}
+  },'');return b}));
+  skip=()=>{S.q.shift();S.done++;ask()};
+}
+function finishAll(){
+  skip=null;const r=load();r.days=r.days||[];if(!r.days.includes(day()))r.days.push(day());r.last=day();save(r);S.done=S.total;bar();
+  const sec=Math.round((Date.now()-S.t)/1000),hit=S.log.filter(o=>o.try===1).length,first=S.kind==='q';
+  show('<h1>'+(first?'今日はここまで！':'ちゃんと残っていたね！')+'</h1><p>'+(first?'5つの熟語に、指で出会えたよ。':'前に出会った5つを、思い出せたよ。')+'</p><ul class="list">'+W.map(d=>`<li><span class="n">No.${d.no}</span><span class="w">${ph(d)}</span><span class="m">${d.m}</span></li>`).join('')+'</ul><p class="tip">次は紙の単語帳で、この5つを探してみよう。もう、初めて見る熟語じゃないよ。</p><div class="push" id="nx"></div>');
+  const rep='【今日の5分】'+day().replace(/-/g,'/')+'　'+(first?'1回目':'思い出す回')+'\n時間：'+Math.floor(sec/60)+'分'+sec%60+'秒\n'+(first?'予想が最初に当たった：'+hit+'／5\n':'')+W.map((d,i)=>'・'+ph(d)+(first?'　予想'+S.log[i].try+'回目で正解':'')+'　確かめで迷った回数'+S.log[i].miss).join('\n');
+  $('nx').append(btn('先生に見せる記録をコピー',async e=>{const b=e.target;try{await navigator.clipboard.writeText(rep);b.textContent='コピーしました'}catch(_){const a=document.createElement('textarea');a.value=rep;a.style.cssText='width:100%;height:190px;font-size:16px';b.replaceWith(a);a.select()}},'sub'),btn('最初の画面へ',home));
+}
+function home(){
+  skip=null;const r=load(),again=r.last,other=again&&r.last!==day();S={total:10,done:0,log:[],q:[]};bar();
+  const go=k=>{S={total:k?5:10,done:0,t:Date.now(),q:[],log:W.map(()=>({try:0,miss:0}))};k?startCheck('r'):meet(0)};
+  show('<h1>指で動かすと、<br>意味が見える。</h1><p>今日出会う英熟語は、5つだけ。</p><div class="stage" id="st"></div><div class="push" id="nx"></div>');
+  scene(W[0],$('st'),true);
+  if(other)$('nx').append(btn('前の5つ、覚えてる？',()=>go(1)),btn('もう一度、指で出会う',()=>go(0),'sub'));
+  else{$('nx').append(btn('始める',()=>go(0)));if(again)$('nx').append(btn('さっきの5つを思い出す',()=>go(1),'sub'))}
+}
+// 先生用：右上の「今日の5分」を2秒長押しすると、1つ先へ進む
+let hold;const nm=$('name');nm.onpointerdown=()=>{hold=setTimeout(()=>skip&&skip(),2000)};nm.onpointerup=nm.onpointerleave=nm.onpointercancel=()=>clearTimeout(hold);nm.oncontextmenu=e=>e.preventDefault();
+home();
+}
+</script></body></html>
