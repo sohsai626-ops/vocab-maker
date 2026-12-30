@@ -312,7 +312,7 @@
   #repQR{text-align:center;margin-top:10px;} #repQR svg{width:240px;height:240px;}
   .report-open-btn{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;background:#ffb703;color:#5c3d00;font-size:0.9rem;font-weight:bold;}
   .help-body{font-size:0.88rem;line-height:1.75;}
-  .help-body li{margin-bottom:4px;}
+  .help-body li{margin-bottom:8px;} .help-body ul{padding-left:1.3em;} .hb{margin:8px 0;} .hb button{display:block;width:100%;min-height:46px;margin-bottom:8px;border:2px solid var(--green);border-radius:12px;background:var(--green);color:#fff;font-weight:bold;font-size:0.92rem;} .hb button.s{background:#fff;color:var(--green);}
   .k2{font-weight:bold;} .k2 i{font-style:normal;font-size:0.7em;background:#ffb703;color:#46246f;border-radius:4px;padding:2px 5px;margin-right:5px;vertical-align:2px;}
   .key{font-size:1.45em;font-weight:bold;color:var(--green-dark);line-height:1.5;} .key .kp{font-size:0.62em;font-weight:normal;}
   .cmp{white-space:pre-line;margin-top:10px;padding:8px 10px;background:#fff6dc;border-radius:8px;font-size:0.85rem;font-weight:normal;line-height:1.6;text-align:left;color:#444;}
@@ -323,7 +323,7 @@
 
 <header>
   <h1>英検2級 単語フラッシュカード</h1>
-  <div class="build">Unit 01〜15・全1260語・v1.0</div>
+  <div class="build">Unit 01〜15・全1260語・v1.1</div>
 </header>
 
 <div class="tabs">
@@ -363,7 +363,7 @@
   </div>
 
   <div id="voiceWarning" style="display:none;background:#fff3cd;border:1px solid #f0c36d;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.8rem;color:#7a5b00;line-height:1.5;">
-    ⚠️ 英語の音声が見つかりません。発音がカタカナ読みになる場合は、iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で<strong>English</strong>の声をダウンロードしてください。
+    ⚠️ あなたのスマホに、英語の声が見つかりません。🔊を押しても、<strong>スマホの音声が</strong>英単語をカタカナのように読むことがあります。直し方は「❓使い方」のいちばん下「うまく動かないとき」にあります。
   </div>
 
   <div id="cardView">
@@ -564,8 +564,8 @@
       <h3>うまく動かないとき</h3>
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。LINEの中では音が出ないことがあり、<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
-        <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>古い画面のままのときは、アドレスの最後に ?v=2 をつけて開き直す（上の表示が「v1.0」なら最新）</li>
+        <li>🔊を押したとき、<b>スマホの音声が</b>英単語をカタカナのように読む（例：sort を「ソート」）ときは、<b>あなたのスマホに英語の声が入っていません</b>。アプリの故障ではありません。次のようにして、英語の声を入れてください。<br><b>iPhone・iPad</b>：「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「英語」→ 好きな声をダウンロード<br><b>Android</b>：「設定」の検索で「読み上げ」と入れる →「テキスト読み上げ」→ 音声データのインストール →「英語（アメリカ）」<br><span style="color:#666">（スマホの機種によって、言葉が少しちがうことがあります）</span></li>
+        <li>アプリの画面が古いままのとき（先生に言われた版とちがうとき）は、下の「🔄 新しい画面で開き直す」を押してください。いちばん新しい画面で開き直します。<b>学習の記録は消えません。</b><br>今のあなたの画面は<b>「v1.1」</b>です（タイトルの近くの表示と同じ）。<div class="hb"><button type="button" onclick="openNewest()">🔄 新しい画面で開き直す</button><button type="button" class="s" onclick="copyNewest(this)">📋 開き直す用のアドレスをコピー</button></div></li>
         <li>「学習履歴をリセット」を押すと、すべての記録が消えます</li>
       </ul>
     </div>
@@ -590,7 +590,7 @@ const PARTS = {1:Object.keys(SETS).map(Number)};
 const PART_NAMES = {1:'単語'};
 
 /* ===== 追加分：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.0';
+const BUILD = 'v1.1';
 const K_HIST = 'eiken2_hist_v1';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'eiken2_note_v1';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'eiken2_prog_v1';   // 途中再開
@@ -938,6 +938,13 @@ function showQR(){
   }catch(e){
     box.innerHTML = '<div class="dt-note">QRコードを作れませんでした。LINEで送ってください。</div>';
   }
+}
+function newestUrl(){ const u = new URL(location.href); u.hash = ''; u.searchParams.set('v', Date.now()); return u.href; }
+function openNewest(){ location.replace(newestUrl()); }
+function copyNewest(b){
+  const u = newestUrl(), ok = () => { b.textContent = '✅ コピーしました。アドレスの欄に貼ってください'; };
+  const old = () => { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ prompt('このアドレスをコピーしてください', u); } t.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(old); else old();
 }
 function openHelp(){ document.getElementById('helpOverlay').classList.add('show'); }
 function closeHelp(){ document.getElementById('helpOverlay').classList.remove('show'); }
