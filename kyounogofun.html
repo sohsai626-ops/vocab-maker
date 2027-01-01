@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>今日の5分 指で分かる英熟語</title>
-<meta name="claude:search" content="英熟語5つに指で出会う学習ページ。絵の中の人や物を指で動かし、意味を予想してから答えを見る。最後に文の空らんで確かめ、紙の単語帳の番号を案内する。">
+<meta name="claude:search" content="英熟語5つずつに指で出会う学習ページ。1回目の5つと2回目の5つを選べる。絵の中の人や物を指で動かし、意味を予想してから答えを見る。最後に文の空らんで確かめ、紙の単語帳の番号を案内する。">
 <style>
 :root{--bg:#fff6df;--ink:#23262e;--mut:#5f6470;--a:#d8432b;--b:#1f5fa8;--line:#e7d9b4;--card:#fff;--ok:#1d7a46}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -32,6 +32,7 @@ button{font:inherit;cursor:pointer}
 .list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:10px 0;border-bottom:2px solid var(--line)}
 .list .n{grid-row:span 2;font-size:15px;color:var(--mut);padding-top:5px}.list .w{font-size:21px;font-weight:800;line-height:1.3}.list .m{font-size:17px;line-height:1.4}
 .push{margin-top:auto}.small{font-size:15px;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs button{min-height:48px;border:2px solid var(--b);border-radius:14px;background:#fff;color:var(--b);font-weight:800;font-size:18px}.tabs button[aria-pressed=true]{background:var(--b);color:#fff}.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #ch{position:fixed;inset:0;z-index:9;overflow:hidden;background:#ffd23f;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;cursor:pointer}
 #ch .ray{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffe27a 0 12deg,#ffd23f 12deg 24deg);animation:spin 14s linear infinite}
 #ch canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -59,7 +60,7 @@ const tag=(x,y,s,hero)=>{const w=s.length*14+16;return`<rect x="${x-w/2}" y="${y
 const sen=d=>'<p class="sen">'+d.s.replace(/^(.*?) <b>/,'<ruby>$1<rt>主役</rt></ruby> <b>')+'</p>';
 const pop=(x,y,s,c)=>`<g><circle cx="${x}" cy="${y}" r="15" fill="${c}"/>${tx(x,y+7,s,20,'#fff',800)}</g>`;
 const at=(P,t)=>{let L=[],T=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);T+=d}let r=t*T;for(let i=0;i<L.length;i++){if(r<=L[i]||i==L.length-1){const k=L[i]?r/L[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}r-=L[i]}};
-const W=[
+const SETS=[[
  {no:1338,w:['stand','out'],l:['立つ','外へ'],path:[[180,72],[180,158]],say:'赤い人を、列の外へ動かそう',
   draw(t,x,y,done,told){const o=[60,120,240,300].map(px=>man(px,72,1,GRAY,{look:done?Math.sign(180-px):0,ly:done?1:0})).join('');return`<rect x="24" y="26" width="312" height="94" rx="14" fill="#f3f4f6"/>${told?`<circle cx="180" cy="156" r="58" fill="#ffe9a8"/>`:''}${o}${man(x,y,1+.25*t,mix(GRAY,RED,.35+.65*t),{mouth:told?1:0})}`},
   s:'Her red coat <b>stands out</b> in this photo.',a:'目立つ',ops:['目立つ','はみ出している','見えにくい'],
@@ -84,8 +85,35 @@ const W=[
   draw(t,x,y,done,told){const p=t>=.5;return`<path d="M132 40h96v50h-96z" fill="#f2d9b0"/><path d="M124 40L180 14l56 26z" fill="#b7653c"/><rect x="170" y="60" width="20" height="30" fill="#8a4a2b"/>${tx(180,54,'学校',13)}<rect x="0" y="146" width="360" height="12" fill="#c9cbd1"/>${p?man(180,176,.8,BLUE,{look:done?1:0,mouth:1}):''}<g transform="translate(${x} ${y})"><rect x="-42" y="-30" width="84" height="46" rx="9" fill="${RED}"/><rect x="-34" y="-23" width="20" height="17" rx="3" fill="#fff"/><rect x="-9" y="-23" width="20" height="17" rx="3" fill="#fff"/><rect x="16" y="-23" width="20" height="17" rx="3" fill="#fff"/>${p?'':`<circle cx="1" cy="-13" r="7" fill="#ffdcb8"/><path d="M-6-14a7 7 0 0 1 14 0z" fill="${INK}"/>`}<circle cx="-22" cy="17" r="9" fill="${INK}"/><circle cx="22" cy="17" r="9" fill="${INK}"/></g>`},
   s:'The bus <b>dropped off</b> the children at the school.',a:'降ろす',ops:['降ろす','乗せる','待つ'],
   no1:{'乗せる':'最後に、青い子はバスの中にいた？ 外にいた？','待つ':'バスは、学校の前で止まったまま？ それとも、先へ行った？'},
-  m:'（乗り物から）降ろす',why:'そこに置いて、離れていく → 降ろす',sj:'バスは学校で子どもたちを降ろした。',q:'お父さんは車で校門まで来て、私を（　　）と、仕事へ行く。',r:'タクシーは、駅の前で客を（　　）と、走り去った。'}];
-const KEY='kyou5_v1';let mem={};const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}},save=o=>{mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+  m:'（乗り物から）降ろす',why:'そこに置いて、離れていく → 降ろす',sj:'バスは学校で子どもたちを降ろした。',q:'お父さんは車で校門まで来て、私を（　　）と、仕事へ行く。',r:'タクシーは、駅の前で客を（　　）と、走り去った。'}],[
+ // ===== 2回目の5つ =====
+ {no:'',w:['put','off'],l:['置く','離れた先へ'],path:[[104,112],[272,112]],say:'「試合」のカードを、先の日へ動かそう',
+  draw(t,x,y,done,told){const cal=(cx,k,sun)=>`<rect x="${cx-62}" y="22" width="124" height="118" rx="12" fill="#fff" stroke="#8a8f9c" stroke-width="2"/><path d="M${cx-62} 48V34a12 12 0 0 1 12-12h100a12 12 0 0 1 12 12v14z" fill="${sun?'#ffe08a':'#cfd8e6'}"/>${tx(cx,41,k,15)}${sun?`<circle cx="${cx}" cy="70" r="12" fill="#f0a500"/>`:`<path d="M${cx-18} 74a10 10 0 0 1 4-19a14 14 0 0 1 26 2a9 9 0 0 1 4 17z" fill="#8a93a5"/><path d="M${cx-12} 80l-4 9M${cx} 80l-4 9M${cx+12} 80l-4 9" stroke="#1f5fa8" stroke-width="3" stroke-linecap="round"/>`}`;return cal(90,'今週の土曜',0)+cal(270,'来週の土曜',1)+[140,180,220].map((px,i)=>man(px,178,.62,RED,{look:t*2-1,mouth:told?1:0})).join('')+tag(78,186,'わたしたち',1)+`<g transform="translate(${x} ${y})"><rect x="-38" y="-15" width="76" height="34" rx="7" fill="#fff" stroke="${RED}" stroke-width="3"/>${tx(0,8,'試合',18,RED,800)}</g>`},
+  s:'We <b>put off</b> the game because of rain.',a:'延期する',ops:['延期する','中止する','始める'],
+  no1:{'中止する':'「試合」のカードは、なくなった？ それとも、別の日にあった？','始める':'「試合」のカードは、今週の土曜にのこっていた？'},
+  m:'延期する、先にのばす',why:'離れた先の日に置く → 延期する',sj:'私たちは、雨のために試合を延期した。',q:'大雪なので、遠足を来週に（　　）。',r:'めんどうな宿題を、つい明日に（　　）。'},
+ {no:'',w:['turn','down'],l:['向きを変える','下へ'],path:[[180,70],[180,160]],say:'出されたカードを、下へうら返そう',
+  draw(t,x,y,done,told){const k=Math.cos(Math.PI*t),f=k>0,h=Math.max(.08,Math.abs(k));return`<rect x="96" y="176" width="168" height="10" rx="5" fill="#b98a5a"/><path d="M112 186v22M248 186v22" stroke="#8a5a3e" stroke-width="8"/>${man(62,150,1.15,BLUE,{look:1,mouth:told?0:1})}${man(298,150,1.15,RED,{look:-1,mouth:0})}${tag(62,202,'友だち')}${tag(298,202,'彼女',1)}<path d="M82 146L${150} ${Math.min(y,104)}" stroke="#ffdcb8" stroke-width="8" stroke-linecap="round" opacity="${1-t}"/><path d="M278 146L${212} ${y}" stroke="#ffdcb8" stroke-width="8" stroke-linecap="round"/><g transform="translate(${x} ${y}) scale(1 ${h})"><rect x="-56" y="-30" width="112" height="60" rx="8" fill="${f?'#fff':'#8a93a5'}" stroke="${INK}" stroke-width="2"/>${f?tx(0,-4,'いっしょに',16)+tx(0,18,'やらない？',16):`<path d="M-44-18h88v36h-88z" fill="none" stroke="#fff" stroke-width="2"/>`}</g>${told?`<path d="M222 36h116a12 12 0 0 1 12 12v22a12 12 0 0 1-12 12h-28l-10 18l-6-18h-72a12 12 0 0 1-12-12V48a12 12 0 0 1 12-12z" fill="#fff" stroke="${RED}" stroke-width="2.5"/>`+tx(280,65,'ごめん、やめとく',13.5,RED,800):''}`},
+  s:'She <b>turned down</b> his offer.',a:'断る',ops:['断る','受け入れる','聞き返す'],
+  no1:{'受け入れる':'カードは、最後に表だった？ うらだった？','聞き返す':'カードをうら返したあと、さそいの字は、まだ見えた？'},
+  m:'断る',why:'出されたカードを、下へ向けて返す → 断る',sj:'彼女は、彼の申し出を断った。',q:'「いっしょにやろう」と言われたが、やりたくないので（　　）。',r:'しつこいセールスは、はっきり（　　）。'},
+ {no:'',w:['look','down on'],l:['見る','下の人へ'],path:[[118,70],[250,140]],say:'「彼」の目線を、下の人まで動かそう',
+  draw(t,x,y,done,told){return`<rect x="24" y="200" width="312" height="8" rx="4" fill="#d9d2bd"/><path d="M24 118h120v90H24z" fill="#cfd8e6"/>${told?`<circle cx="284" cy="160" r="50" fill="#e3e5ea"/>`:''}${man(86,82,1.1,RED,{look:.3+.7*t,ly:-.6+1.6*t})}<path d="M74 63l9 4M98 63l-9 4" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M66 100q10-10 20-4M106 100q-10-10-20-4" fill="none" stroke="#ffdcb8" stroke-width="7" stroke-linecap="round"/>${man(286,166,.85,BLUE,{look:-.6,ly:-1})}<path d="M104 72L${x} ${y}" stroke="${RED}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(${x} ${y})"><path d="M-15 0Q0-14 15 0Q0 14-15 0z" fill="#fff" stroke="${RED}" stroke-width="3"/><circle r="5" fill="${RED}"/></g>${tag(86,136,'彼',1)}${tag(286,116,'初心者')}${told?`<path d="M150 14h176a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H168l-34 10l14-14a12 12 0 0 1-10-12V26a12 12 0 0 1 12-12z" fill="#fff" stroke="${RED}" stroke-width="2.5"/>`+tx(238,41,'なんだ、へただなあ',16,RED,800):''}`},
+  s:'He <b>looks down on</b> beginners.',a:'見下す',ops:['見下す','見守る','尊敬する'],
+  no1:{'見守る':'主役は、赤い「彼」。うで組みをして、どんな顔で見ていた？','尊敬する':'主役は、赤い「彼」。目線は、上へ行った？ 下へ行った？'},
+  m:'見下す、ばかにする',why:'自分より下の人として見る → 見下す',sj:'彼は、初心者を見下している。',q:'自分ができるからといって、できない人を（　　）のは、かっこ悪い。',r:'お金がない人を（　　）ような人には、なりたくない。'},
+ {no:'',w:['take','over'],l:['取る','こちら側へ'],path:[[84,158],[172,92],[260,158]],say:'お父さんの「店長」の札を、むすめへ動かそう',
+  draw(t,x,y,done,told){const g=t>=.96;return`<path d="M28 22h304v26H28z" fill="#fff"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${28+i*38} 22h38v20a19 12 0 0 1-38 0z" fill="${i%2?'#fff':'#f0b7a8'}"/>`).join('')}<path d="M28 22h304" stroke="#8a5a3e" stroke-width="4"/>${man(78+(-26)*t,132,1.2,BLUE,{look:1,mouth:told?1:0})}${man(284-24*t,132,1.2,RED,{look:g?0:-1,mouth:told?1:0})}<rect x="20" y="172" width="320" height="12" rx="4" fill="#b98a5a"/><path d="M34 184h292v20H34z" fill="#d9b487"/>${tag(78-26*t,197,'お父さん')}${tag(284-24*t,197,'むすめ',1)}${g||t<.4?'':`<path d="M${268-24*t} 146L${x+16} ${y+6}" stroke="#ffdcb8" stroke-width="8" stroke-linecap="round"/>`}<g transform="translate(${x} ${y})"><rect x="-31" y="-16" width="62" height="32" rx="6" fill="#ffd23f" stroke="${INK}" stroke-width="2"/>${tx(0,7,'店長',19,INK,800)}</g>`},
+  s:'She <b>took over</b> the shop from her father.',a:'引き継ぐ',ops:['引き継ぐ','借りる','手伝う'],
+  no1:{'借りる':'「店長」の札は、そのあと、お父さんのところへもどった？','手伝う':'最後に「店長」の札を持っていたのは、だれ？'},
+  m:'引き継ぐ',why:'取って、こちら側へ移す → 引き継ぐ',sj:'彼女は、父親から店を引き継いだ。',q:'父が引退したら、私がこの会社を（　　）。',r:'先ぱいが引っこすので、キャプテンの仕事は、私が（　　）。'},
+ {no:'',w:['run','out of'],l:['走る・流れる','中から外へ'],path:[[158,72],[258,150]],say:'牛乳を、びんの外へ流そう',
+  draw(t,x,y,done,told){const L=1-t,top=64+92*t,c=[232,272,312];return`<rect x="20" y="186" width="320" height="10" rx="5" fill="#b98a5a"/>${man(52,146,1.05,RED,{look:1,mouth:done?2:0})}${tag(56,203,'わたしたち',1)}<path d="M104 62V50h44v12l10 16v78a10 10 0 0 1-10 10h-44a10 10 0 0 1-10-10V78z" transform="translate(0 20)" fill="#d3e4f2" stroke="${INK}" stroke-width="2.5"/>${L>.02?`<path d="M97 ${top+20}h58V175a8 8 0 0 1-8 8h-42a8 8 0 0 1-8-8z" fill="#fffaf0" stroke="#c9b98f" stroke-width="1.5"/>`:''}${tx(126,136,'牛乳',17,'#1f5fa8',800)}${c.map((cx,i)=>{const f=Math.max(0,Math.min(1,t*3-i));return`<path d="M${cx-15} 142h30l-3 44h-24z" fill="#d3e4f2" stroke="${INK}" stroke-width="2"/>${f?`<path d="M${cx-14+1.5*(1-f)} ${184-36*f}h${28-3*(1-f)}l-2 ${36*f}h-24z" fill="#fffaf0" stroke="#c9b98f"/>`:''}`}).join('')}${done?'':`<path d="M0-16C10-3 13 2 13 7A13 13 0 0 1-13 7C-13 2-10-3 0-16z" transform="translate(${x} ${y})" fill="#fff" stroke="#1f5fa8" stroke-width="3"/>`}${told?`<path d="M70 14h150a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H98L78 74l2-20H70a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" fill="#fff" stroke="${RED}" stroke-width="2.5"/>`+tx(145,40,'もう、ない！',17,RED,800):''}`},
+  s:'We <b>ran out of</b> milk.',a:'使い果たす',ops:['使い果たす','こぼす','買いたす'],
+  no1:{'こぼす':'牛乳は、ゆかに落ちた？ コップに入った？','買いたす':'びんの中は、最後にふえていた？ へっていた？'},
+  m:'使い果たす、切らす',why:'中のものが、外へ流れて、からになる → 使い果たす',sj:'私たちは、牛乳を切らしてしまった。',q:'このまま飲み続けると、明日には水を（　　）。',r:'むだづかいをしていると、すぐにおこづかいを（　　）。'}]];
+let N=0,W=SETS[0];const use=n=>{N=n;W=SETS[n]};
+const KEY='kyou5_v1',key=()=>N?KEY+'_'+(N+1):KEY;let mem={};const load=()=>{try{return JSON.parse(localStorage.getItem(key()))||mem[N]||{}}catch(e){return mem[N]||{}}},save=o=>{mem[N]=o;try{localStorage.setItem(key(),JSON.stringify(o))}catch(e){}};
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 並べ替え。前に出したとき(o[k])と、正解の場所が必ず変わるようにする
@@ -161,14 +189,17 @@ function ask(){
 function finishAll(){
   skip=null;const r=load();r.days=r.days||[];if(!r.days.includes(day()))r.days.push(day());r.last=day();save(r);S.done=S.total;bar();
   const sec=Math.round((Date.now()-S.t)/1000),hit=S.log.filter(o=>o.try===1).length,first=S.kind==='q';
-  show('<h1>'+(first?'今日はここまで！':'ちゃんと残っていたね！')+'</h1><p>'+(first?'5つの熟語に、指で出会えたよ。':'前に出会った5つを、思い出せたよ。')+'</p><ul class="list">'+W.map(d=>`<li><span class="n">No.${d.no}</span><span class="w">${ph(d)}</span><span class="m">${d.m}</span></li>`).join('')+'</ul><p class="tip">次は紙の単語帳で、この5つを探してみよう。もう、初めて見る熟語じゃないよ。</p><div class="push" id="nx"></div>');
-  const rep='【今日の5分】'+day().replace(/-/g,'/')+'　'+(first?'1回目':'思い出す回')+'\n時間：'+Math.floor(sec/60)+'分'+sec%60+'秒\n'+(first?'予想が最初に当たった：'+hit+'／5\n':'')+W.map((d,i)=>'・'+ph(d)+(first?'　予想'+S.log[i].try+'回目で正解':'')+'　確かめで迷った回数'+S.log[i].miss).join('\n');
+  show('<h1>'+(first?'今日はここまで！':'ちゃんと残っていたね！')+'</h1><p>'+(first?'5つの熟語に、指で出会えたよ。':'前に出会った5つを、思い出せたよ。')+'</p><ul class="list">'+W.map((d,i)=>`<li><span class="n">${d.no?'No.'+d.no:i+1}</span><span class="w">${ph(d)}</span><span class="m">${d.m}</span></li>`).join('')+'</ul><p class="tip">'+(W[0].no?'次は紙の単語帳で、この5つを探してみよう。':'次は、紙の単語帳のさくいんで、この5つを探してみよう。')+'もう、初めて見る熟語じゃないよ。</p><div class="push" id="nx"></div>');
+  const rep='【今日の5分】'+day().replace(/-/g,'/')+'　'+(N+1)+'回目の5つ・'+(first?'はじめて':'思い出す回')+'\n時間：'+Math.floor(sec/60)+'分'+sec%60+'秒\n'+(first?'予想が最初に当たった：'+hit+'／5\n':'')+W.map((d,i)=>'・'+ph(d)+(first?'　予想'+S.log[i].try+'回目で正解':'')+'　確かめで迷った回数'+S.log[i].miss).join('\n');
   $('nx').append(btn('先生に見せる記録をコピー',async e=>{const b=e.target;try{await navigator.clipboard.writeText(rep);b.textContent='コピーしました'}catch(_){const a=document.createElement('textarea');a.value=rep;a.style.cssText='width:100%;height:190px;font-size:16px';b.replaceWith(a);a.select()}},'sub'),btn('最初の画面へ',home));
 }
+let picked=false;
 function home(){
-  skip=null;const r=load(),again=r.last,other=again&&r.last!==day();S={total:10,done:0,log:[],q:[]};bar();
+  skip=null;if(!picked){picked=true;use(0);if(load().last)use(1)}
+  const r=load(),again=r.last,other=again&&r.last!==day();S={total:10,done:0,log:[],q:[]};bar();
   const go=k=>{S={total:k?5:10,done:0,t:Date.now(),q:[],log:W.map(()=>({try:0,miss:0}))};k?startCheck('r'):meet(0)};
-  show('<h1>指で動かすと、<br>意味が見える。</h1><p>今日出会う英熟語は、5つだけ。</p><div class="stage" id="st"></div><div class="push" id="nx"></div>');
+  show('<h1>指で動かすと、<br>意味が見える。</h1><p>今日出会う英熟語は、5つだけ。</p><div class="tabs">'+SETS.map((_,i)=>`<button aria-pressed="${i===N}" data-i="${i}">${i+1}回目の5つ</button>`).join('')+'</div><div class="stage" id="st"></div><div class="push" id="nx"></div>');
+  app.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){use(+b.dataset.i);home()}};
   scene(W[0],$('st'),true);
   if(other)$('nx').append(btn('前の5つ、覚えてる？',()=>go(1)),btn('もう一度、指で出会う',()=>go(0),'sub'));
   else{$('nx').append(btn('始める',()=>go(0)));if(again)$('nx').append(btn('さっきの5つを思い出す',()=>go(1),'sub'))}
